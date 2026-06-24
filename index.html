@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloom & Bakes</title>
+    <style>
+        /* ====================================
+   GOOGLE FONT
+==================================== */
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ====================================
+   RESET
+==================================== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#fff5f8;
+  overflow-x:hidden;
+}
+
+/* ====================================
+   ROOT COLORS
+==================================== */
+:root{
+  --lightPink:#fff5f8;
+  --pink:#ffb6d9;
+  --hotPink:#ff69b4;
+  --darkPink:#c2185b;
+  --glowPink:rgb(248,72,131);
+  --white:#fff;
+  --text:#444;
+}
+
+/* ====================================
+   COMMON
+==================================== */
+section{
+  padding:100px 8%;
+}
+
+.section-heading{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-heading h2{
+  font-size:3rem;
+  color:var(--darkPink);
+  margin-bottom:12px;
+}
+
+.section-heading p{
+  color:#777;
+}
+
+img{
+  max-width:100%;
+  display:block;
+}
+
+a{
+  text-decoration:none;
+}
+
+ul{
+  list-style:none;
+}
+
+/* ====================================
+   NAVBAR
+==================================== */
+.header{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:999;
+  background:rgba(255,255,255,.85);
+  backdrop-filter:blur(12px);
+  border-bottom:2px solid var(--hotPink);
+}
+
+.navbar{
+  height:80px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 8%;
+    color:var(--darkPink);
+
+}
+
+
+.scroll-line{
+  position:fixed;
+  top:80px;   /* navbar height ke niche */
+  left:0;
+  height:3px;
+  width:0%;
+  background:linear-gradient(
+    90deg,
+    #ff69b4,
+    #ffb6d9,
+    #c2185b
+  );
+  box-shadow:0 0 15px #ff69b4;
+  z-index:1000;
+  transition:width 0.1s ease;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.cake-logo{
+  font-size:2rem;
+}
+
+.logo h2{
+  font-family:'Great Vibes',cursive;
+  font-size:2rem;
+  color:var(--darkPink);
+}
+
+.nav-links{
+  display:flex;
+  gap:30px;
+
+}
+.nav-links a:hover{
+color:var(--glowPink);
+}
+.nav-links a{
+  color:var(--darkPink);
+  font-weight:600;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:var(--glowPink);
+}
+
+.order-btn{
+  padding:12px 28px;
+  border:none;
+  border-radius:40px;
+  background:var(--glowPink);
+  color:#fff;
+  font-weight:600;
+  cursor:pointer;
+  transition:.4s;
+}
+
+.order-btn:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 15px var(--glowPink),0 0 30px var(--glowPink);
+}
+
+/* =========================
+   HAMBURGER
+========================= */
+.menu-btn{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+}
+
+.menu-btn span{
+  width:28px;
+  height:3px;
+  background:var(--darkPink);
+  border-radius:20px;
+  transition:.3s;
+}
+
+.menu-btn.open span:nth-child(1){
+  transform:rotate(45deg) translate(6px,6px);
+}
+
+.menu-btn.open span:nth-child(2){
+  opacity:0;
+}
+
+.menu-btn.open span:nth-child(3){
+  transform:rotate(-45deg) translate(6px,-6px);
+}
+
+/* ====================================
+HERO
+==================================== */
+
+.hero{
+min-height:100vh;
+display:grid;
+grid-template-columns:1fr 1fr;
+align-items:center;
+gap:40px;
+padding-top:120px;
+}
+
+.hero-content h1{
+font-size:4rem;
+line-height:1.1;
+color:var(--darkPink);
+margin-bottom:20px;
+}
+
+.hero-content p{
+font-size:1.1rem;
+color:#666;
+max-width:550px;
+margin-bottom:30px;
+}
+
+.hero-buttons{
+display:flex;
+gap:15px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:14px 30px;
+background:var(--glowPink);
+color:#fff;
+border-radius:50px;
+font-weight:600;
+transition:.4s;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+
+box-shadow:
+0 0 15px var(--glowPink),
+0 0 30px var(--glowPink),
+0 0 60px var(--glowPink);
+}
+
+.btn-outline{
+background:transparent;
+border:2px solid var(--glowPink);
+color:var(--darkPink);
+}
+
+.hero-image{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:15px;
+}
+
+.hero-image img{
+width:220px;
+border-radius:25px;
+border:2px solid var(--hotPink);
+
+box-shadow:
+0 0 10px var(--glowPink),
+0 0 25px var(--glowPink);
+
+transition:.4s;
+}
+
+.hero-image img:hover{
+transform:translateY(-10px);
+
+box-shadow:
+0 0 15px var(--glowPink),
+0 0 35px var(--glowPink),
+0 0 60px var(--glowPink);
+}
+
+
+/* ====================================
+   STATS
+==================================== */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:25px;
+}
+
+.stat-card{
+  background:#fff;
+  padding:35px;
+  text-align:center;
+  border-radius:25px;
+  border:2px solid var(--hotPink);
+  transition:.4s;
+}
+
+.stat-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 15px var(--glowPink),0 0 30px var(--glowPink);
+}
+
+.stat-card h2{
+  font-size:2.5rem;
+  color:var(--darkPink);
+  margin-bottom:10px;
+}
+
+
+
+.featured-cakes{
+padding:80px 8%;
+background:#fff5f8;
+}
+
+.section-title{
+text-align:center;
+font-size:3rem;
+color:#d63384;
+margin-bottom:15px;
+}
+
+.section-text{
+text-align:center;
+color:#777;
+margin-bottom:60px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+gap:25px;
+}
+
+.flip-card{
+height:320px;
+perspective:1000px;
+}
+
+.flip-card-inner{
+position:relative;
+width:100%;
+height:100%;
+transition:.9s;
+transform-style:preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner{
+transform:rotateY(180deg);
+}
+
+.flip-card-front,
+.flip-card-back{
+position:absolute;
+width:100%;
+height:100%;
+border-radius:25px;
+overflow:hidden;
+backface-visibility:hidden;
+border:3px solid #ff69b4;
+box-shadow:0 10px 25px rgba(214,51,132,.15);
+}
+
+.flip-card-front img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:.5s;
+}
+
+.flip-card:hover img{
+transform:scale(1.1);
+}
+
+.flip-card-back{
+background:linear-gradient(135deg,#ffb6d9,#ff69b4,#c2185b);
+color:#fff;
+transform:rotateY(180deg);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.flip-card-back h3{
+margin-bottom:10px;
+font-size:1.4rem;
+}
+
+.flip-card-back p{
+font-size:.9rem;
+line-height:1.6;
+margin-bottom:12px;
+}
+
+.price{
+background:rgba(255,255,255,.2);
+padding:8px 18px;
+border-radius:30px;
+font-weight:700;
+}
+
+@media(max-width:768px){
+
+.cards{
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.flip-card{
+height:240px;
+}
+
+.section-title{
+font-size:2rem;
+}
+
+.flip-card-back h3{
+font-size:1rem;
+}
+
+.flip-card-back p{
+font-size:.72rem;
+}
+
+.price{
+font-size:.8rem;
+padding:6px 12px;
+}
+
+}
+
+.flip-card.clicked .flip-card-inner{
+transform:rotateY(180deg);
+}
+
+
+/* ====================================
+CATEGORY
+==================================== */
+
+.categories-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.category-card{
+padding:40px;
+background:#fff;
+text-align:center;
+border-radius:25px;
+font-weight:600;
+border:2px solid var(--hotPink);
+transition:.4s;
+}
+
+.category-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:
+0 0 15px var(--glowPink),
+0 0 35px var(--glowPink),
+0 0 60px var(--glowPink);
+}
+
+/* ====================================
+SPECIAL OFFER
+==================================== */
+
+.offer{
+text-align:center;
+background:linear-gradient(
+135deg,
+#ffb6d9,
+#ff69b4,
+#c2185b
+);
+
+color:#fff;
+border-radius:30px;
+margin:80px;
+}
+
+.offer h2{
+font-size:4rem;
+margin-bottom:10px;
+}
+
+.offer p{
+font-size:1.2rem;
+margin-bottom:20px;
+}
+
+.offer a{
+display:inline-block;
+padding:14px 30px;
+background:#fff;
+color:var(--darkPink);
+border-radius:50px;
+font-weight:600;
+}
+
+
+
+/* ====================================
+WHY US
+==================================== */
+
+.why-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:25px;
+}
+
+.why-card{
+background:#fff;
+padding:35px;
+text-align:center;
+border-radius:25px;
+border:2px solid var(--hotPink);
+transition:.4s;
+}
+
+.why-card:hover{
+
+transform:translateY(-10px);
+
+box-shadow:
+0 0 15px var(--glowPink),
+0 0 30px var(--glowPink);
+}
+
+
+
+/* ====================================
+   CATEGORY + GRID SECTIONS
+==================================== */
+.categories-grid,
+.why-grid,
+.bakers-grid,
+.testimonial-slider{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.category-card,
+.why-card,
+.baker-card,
+.testimonial-card{
+  background:#fff;
+  padding:35px;
+  text-align:center;
+  border-radius:25px;
+  border:2px solid var(--hotPink);
+  transition:.4s;
+}
+
+.category-card:hover,
+.why-card:hover,
+.baker-card:hover,
+.testimonial-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 0 15px var(--glowPink),0 0 35px var(--glowPink);
+}
+
+/* ====================================
+   OFFER
+==================================== */
+.offer{
+  text-align:center;
+  background:linear-gradient(135deg,#ffb6d9,#ff69b4,#c2185b);
+  color:#fff;
+  border-radius:30px;
+  margin:80px;
+  padding:60px;
+}
+
+/* ====================================
+   FAQ
+==================================== */
+.faq-item{
+  background:#fff;
+  padding:25px;
+  margin-bottom:15px;
+  border-radius:20px;
+  border:2px solid var(--hotPink);
+  cursor:pointer;
+}
+
+.faq-item h3{
+  color:var(--darkPink);
+  margin-bottom:10px;
+}
+
+.faq-item p{
+  display:none;
+  color:#666;
+}
+
+.faq-item.active p{
+  display:block;
+}
+
+/* ====================================
+   CONTACT
+==================================== */
+.contact form{
+  max-width:800px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.contact input,
+.contact textarea{
+  padding:18px;
+  border-radius:20px;
+  border:2px solid var(--hotPink);
+  outline:none;
+}
+
+.contact textarea{
+  height:180px;
+  resize:none;
+}
+
+.contact button{
+  padding:15px;
+  border:none;
+  border-radius:50px;
+  background:var(--glowPink);
+  color:#fff;
+}
+
+button:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 15px var(--glowPink),0 0 30px var(--glowPink);
+}
+
+/* button-outline{
+  background:transparent;
+  border:2px solid var(--glowPink);
+  color:var(--darkPink);
+} */
+/* ====================================
+   FOOTER
+==================================== */
+/* .footer{
+  padding:60px 8%;
+  text-align:center;
+  background:#ffd9e8;
+  border-top:3px solid var(--hotPink);
+} */
+
+
+
+.footer{
+padding:60px 8%;
+text-align:center;
+background:#ffd9e8;
+border-top:3px solid var(--hotPink);
+}
+
+.footer-logo{
+font-size:2rem;
+font-family:'Great Vibes',cursive;
+color:var(--darkPink);
+margin-bottom:15px;
+}
+
+.socials{
+margin-top:20px;
+display:flex;
+justify-content:center;
+gap:20px;
+}
+
+.socials a{
+color:var(--darkPink);
+font-weight:600;
+}
+
+/* ====================================
+   MOBILE RESPONSIVE
+==================================== */
+@media(max-width:992px){
+  .hero{
+    grid-template-columns:1fr;
+    text-align:center;
+  }
+
+  .stats,
+  .categories-grid,
+  .why-grid,
+  .bakers-grid,
+  .testimonial-slider{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:768px){
+
+  section{
+    padding:70px 20px;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:80px;
+    left:0;
+    width:100%;
+    background:rgba(255,255,255,0.95);
+    flex-direction:column;
+    align-items:center;
+    gap:20px;
+    padding:20px 0;
+    display:none;
+  }
+
+  .nav-links.active{
+    display:flex;
+  }
+
+  .menu-btn{
+    display:flex;
+  }
+
+  .order-btn{
+    display:none;
+  }
+
+  .hero-content h1{
+    font-size:2.6rem;
+  }
+
+  .hero-image{
+    flex-direction:column;
+  }
+
+  .hero-image img{
+    width:150px;
+  }
+
+  .stats,
+  .categories-grid,
+  .why-grid,
+  .bakers-grid,
+  .testimonial-slider{
+    grid-template-columns:1fr;
+  }
+
+  .offer{
+    margin:30px 0;
+  }
+}
+
+@media(max-width:480px){
+  .hero-content h1{
+    font-size:2.2rem;
+  }
+
+  .section-heading h2{
+    font-size:2rem;
+  }
+
+  .hero-image img{
+    width:130px;
+  }
+}
+
+
+
+/* =========================
+   CAKE GALLERY SECTION
+========================= */
+
+.gallery-section{
+    padding:80px 8%;
+    background:#fff5f8;
+    overflow:hidden;
+}
+
+.gallery-section .section-title{
+    text-align:center;
+    font-size:3rem;
+    color:#d63384;
+    margin-bottom:15px;
+}
+
+.gallery-section .section-text{
+    text-align:center;
+    color:#777;
+    margin-bottom:50px;
+    font-size:1rem;
+}
+
+/* =========================
+   SCENE
+========================= */
+
+.scene{
+    width:100%;
+    height:550px;
+    display:grid;
+    place-items:center;
+    overflow:hidden;
+    perspective:100em;
+}
+
+/* =========================
+   3D CONTAINER
+========================= */
+
+.a3d{
+    display:grid;
+    place-items:center;
+    transform-style:preserve-3d;
+    animation:rotateCarousel 25s linear infinite;
+}
+
+@keyframes rotateCarousel{
+
+    from{
+        transform:rotateY(0deg);
+    }
+
+    to{
+        transform:rotateY(360deg);
+    }
+
+}
+
+/* =========================
+   CARDS
+========================= */
+
+.card{
+
+    --w:180px;
+    --ba:calc(360deg / var(--n));
+
+    grid-area:1/1;
+
+    width:var(--w);
+    aspect-ratio:7/10;
+
+    object-fit:cover;
+
+    border-radius:20px;
+    border:3px solid #ff69b4;
+
+    backface-visibility:hidden;
+
+    transform:
+    rotateY(calc(var(--i) * var(--ba)))
+    translateZ(280px);
+
+    box-shadow:
+    0 0 10px rgba(255,105,180,.5),
+    0 0 20px rgba(255,105,180,.3);
+
+    transition:.4s ease;
+}
+
+.card:hover{
+
+    box-shadow:
+    0 0 15px rgba(255,105,180,.8),
+    0 0 30px rgba(255,105,180,.6),
+    0 0 50px rgba(255,105,180,.4);
+
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:768px){
+
+.gallery-section{
+    padding:60px 20px;
+}
+
+.gallery-section .section-title{
+    font-size:2.2rem;
+}
+
+.gallery-section .section-text{
+    margin-bottom:35px;
+}
+
+.scene{
+    height:400px;
+    perspective:80em;
+}
+
+.card{
+
+    --w:130px;
+
+    border-radius:15px;
+
+    transform:
+    rotateY(calc(var(--i) * var(--ba)))
+    translateZ(180px);
+
+}
+
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:480px){
+
+.scene{
+    height:320px;
+    perspective:70em;
+}
+
+.card{
+
+    --w:105px;
+
+    border-radius:12px;
+
+    transform:
+    rotateY(calc(var(--i) * var(--ba)))
+    translateZ(140px);
+
+}
+
+.gallery-section .section-title{
+    font-size:1.8rem;
+}
+
+.gallery-section .section-text{
+    font-size:.9rem;
+}
+
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media(max-width:360px){
+
+.scene{
+    height:280px;
+}
+
+.card{
+
+    --w:90px;
+
+    transform:
+    rotateY(calc(var(--i) * var(--ba)))
+    translateZ(120px);
+
+}
+}
+
+
+.testimonials-section{
+    padding:80px 8%;
+    background:#fff5f8;
+    text-align:center;
+}
+
+.testimonial-slider{
+    position:relative;
+    max-width:700px;
+    margin:auto;
+}
+
+.testimonial-card{
+    display:none;
+    padding:35px;
+    border-radius:25px;
+
+    background:linear-gradient(
+    135deg,
+    #ffb6d9,
+    #ff69b4,
+    #c2185b
+    );
+
+    color:#fff;
+
+    box-shadow:0 10px 30px rgba(214,51,132,.25);
+}
+
+.testimonial-card.active{
+    display:block;
+    animation:fade .5s ease;
+}
+
+.testimonial-card p{
+    font-size:1rem;
+    line-height:1.8;
+    margin-bottom:20px;
+}
+
+.testimonial-card h4{
+    font-size:1.3rem;
+    margin-bottom:10px;
+}
+
+.testimonial-card span{
+    font-size:1.2rem;
+    letter-spacing:2px;
+}
+
+.testimonial-buttons{
+    margin-top:25px;
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.testimonial-buttons button{
+    width:120px;
+    height:45px;
+
+    border:none;
+    border-radius:30px;
+
+    background:#d63384;
+    color:#fff;
+
+    cursor:pointer;
+    font-weight:600;
+    transition:.3s;
+}
+
+.testimonial-buttons button:hover{
+    transform:translateY(-3px);
+}
+
+@keyframes fade{
+
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+@media(max-width:768px){
+
+.testimonials-section{
+    padding:60px 20px;
+}
+
+.testimonial-card{
+    padding:25px;
+}
+
+.testimonial-card p{
+    font-size:.95rem;
+}
+
+}
+
+@media(max-width:480px){
+
+.testimonial-card{
+    padding:20px;
+}
+
+.testimonial-card h4{
+    font-size:1.1rem;
+}
+
+.testimonial-buttons button{
+    width:95px;
+    height:40px;
+}
+
+}
+
+    </style>
+</head>
+<body>
+    
+
+<!-- ================= NAVBAR ================= -->
+<header class="header">
+  <nav class="navbar">
+    <div class="scroll-line"></div>
+    <div class="logo">
+      <div class="cake-logo">🎂</div>
+      <h2>Bloom & Bake</h2>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#cakes">Cakes</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <button class="order-btn">Order Now</button>
+
+    <div class="menu-btn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </nav>
+</header>
+
+
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+<div class="hero-content">
+
+<h1>
+Sweet Moments
+Start With
+Bloom & Bake
+</h1>
+
+<p>
+Freshly baked cakes, cupcakes,
+donuts and desserts crafted with love.
+</p>
+
+<div class="hero-buttons">
+
+<a href="#" class="btn">
+Order Now
+</a>
+
+<a href="#" class="btn btn-outline">
+Explore Menu
+</a>
+
+</div>
+
+</div>
+
+<div class="hero-image">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQea5SusDeTsq-cyp8CngQLEd5rJb_8jSi_OcwBPYHKeg&s=10" alt="">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXjcLf77HH4DTF2aDLK4mBvDod2inQ2tbg9UH8jeuvGA&s=10" alt="">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNx_F2qQo28qT-gOcfxtRnMbnVprBWNSPvRbEg5uNkOg&s=10" alt="">
+
+</div>
+
+</section>
+
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="stat-card">
+    <h2 class="counter" data-target="5000">0</h2>
+    <p>Cakes Delivered</p>
+  </div>
+
+  <div class="stat-card">
+    <h2 class="counter" data-target="2500">0</h2>
+    <p>Happy Customers</p>
+  </div>
+
+  <div class="stat-card">
+    <h2 class="counter" data-target="50">0</h2>
+    <p>Cake Designs</p>
+  </div>
+
+  <div class="stat-card">
+    <h2>4.9</h2>
+    <p>Customer Rating</p>
+  </div>
+</section>
+
+
+
+
+<section class="featured-cakes" id="cakes">
+
+    <h2 class="section-title">Featured Cakes</h2>
+    <p class="section-text">Our Most Loved Cakes Collection</p>
+
+    <div class="cards">
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Pink Rose Cake</h3>
+                    <p>Soft vanilla cake with pink cream roses.</p>
+                    <div class="price">$25</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Strawberry Cake</h3>
+                    <p>Fresh strawberries with creamy layers.</p>
+                    <div class="price">$28</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Red Velvet</h3>
+                    <p>Classic red velvet with cream cheese.</p>
+                    <div class="price">$30</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Pink Delight</h3>
+                    <p>Beautiful pink frosting cake.</p>
+                    <div class="price">$27</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Princess Cake</h3>
+                    <p>Pink themed birthday special cake.</p>
+                    <div class="price">$35</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Berry Cake</h3>
+                    <p>Loaded with fresh berries and cream.</p>
+                    <div class="price">$29</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Macaron Cake</h3>
+                    <p>Decorated with colorful macarons.</p>
+                    <div class="price">$32</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Chocolate Dream</h3>
+                    <p>Rich chocolate layers with cream.</p>
+                    <div class="price">$31</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Fruit Cake</h3>
+                    <p>Topped with colorful fresh fruits.</p>
+                    <div class="price">$26</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Pink Blossom</h3>
+                    <p>Elegant pink floral cake design.</p>
+                    <div class="price">$38</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1587241321921-91a834d6d191?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Creamy Heaven</h3>
+                    <p>Light cream cake with soft texture.</p>
+                    <div class="price">$24</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Luxury Cake</h3>
+                    <p>Premium bakery special cake.</p>
+                    <div class="price">$40</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CATEGORIES ================= -->
+
+<section class="categories">
+
+<div class="section-heading">
+
+<h2>Cake Categories</h2>
+
+</div>
+
+<div class="categories-grid">
+
+<div class="category-card">
+Birthday Cakes
+</div>
+
+<div class="category-card">
+Wedding Cakes
+</div>
+
+<div class="category-card">
+Anniversary Cakes
+</div>
+
+<div class="category-card">
+Custom Cakes
+</div>
+
+<div class="category-card">
+Kids Cakes
+</div>
+
+<div class="category-card">
+Mini Cakes
+</div>
+
+</div>
+
+</section>
+
+<!-- ================= OFFER ================= -->
+
+<section class="offer">
+
+<h2>
+20% OFF
+</h2>
+
+<p>
+Special Discount On Birthday Cakes
+</p>
+
+<a href="#">
+Grab Offer
+</a>
+
+</section>
+
+
+
+
+<section class="cupcake-section">
+
+    <h2 class="section-title">Cupcake Collection</h2>
+    <p class="section-text">Sweet, Soft & Beautiful Cupcakes</p>
+
+    <div class="cards">
+
+        <!-- 1 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Pink Vanilla</h3>
+                    <p>Soft vanilla cupcake with pink frosting.</p>
+                    <div class="price">$8</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Strawberry Cupcake</h3>
+                    <p>Fresh strawberry cream and sprinkles.</p>
+                    <div class="price">$9</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Chocolate Cupcake</h3>
+                    <p>Rich chocolate cupcake with cream topping.</p>
+                    <div class="price">$10</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?w=800" alt="">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Berry Delight</h3>
+                    <p>Mixed berry cupcake with creamy frosting.</p>
+                    <div class="price">$11</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<section class="donut-section">
+
+    <h2 class="section-title">Donut Delight</h2>
+    <p class="section-text">Freshly Glazed & Delicious Donuts</p>
+
+    <div class="cards">
+
+        <!-- 1 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800" alt="Pink Donut">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Pink Glazed</h3>
+                    <p>Classic donut topped with sweet pink glaze.</p>
+                    <div class="price">$6</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800" alt="Chocolate Donut">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Chocolate Ring</h3>
+                    <p>Soft donut covered in rich chocolate icing.</p>
+                    <div class="price">$7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1527515545081-5db817172677?w=800" alt="Sprinkle Donut">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Rainbow Sprinkle</h3>
+                    <p>Colorful sprinkles on creamy pink frosting.</p>
+                    <div class="price">$8</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1514517220017-8ce97a34a7b6?w=800" alt="Strawberry Donut">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Strawberry Dream</h3>
+                    <p>Fresh strawberry flavored donut with glaze.</p>
+                    <div class="price">$9</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="cookie-section">
+
+    <h2 class="section-title">Cookie Corner</h2>
+    <p class="section-text">Freshly Baked Cookies Full of Flavor</p>
+
+    <div class="cards">
+
+        <!-- 1 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=800" alt="Chocolate Chip Cookies">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Chocolate Chip</h3>
+                    <p>Classic cookies loaded with chocolate chips.</p>
+                    <div class="price">$7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=800" alt="Pink Cookies">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Pink Sugar Cookie</h3>
+                    <p>Soft sugar cookies with sweet pink icing.</p>
+                    <div class="price">$8</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?w=800" alt="Butter Cookies">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Butter Cookies</h3>
+                    <p>Rich buttery cookies baked to perfection.</p>
+                    <div class="price">$6</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1606312619070-d48b4c652a52?w=800" alt="Double Chocolate Cookies">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Double Chocolate</h3>
+                    <p>Soft chocolate cookies with extra chocolate chunks.</p>
+                    <div class="price">$9</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="brownie-section">
+
+    <h2 class="section-title">Brownie Bliss</h2>
+    <p class="section-text">Rich, Fudgy & Chocolate Filled Brownies</p>
+
+    <div class="cards">
+
+        <!-- 1 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800" alt="Classic Brownie">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Classic Brownie</h3>
+                    <p>Rich chocolate brownie with a fudgy center.</p>
+                    <div class="price">$10</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1564355808539-22fda35bed7e?w=800" alt="Walnut Brownie">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Walnut Brownie</h3>
+                    <p>Loaded with crunchy walnuts and chocolate.</p>
+                    <div class="price">$12</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?w=800" alt="Choco Brownie">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Choco Blast</h3>
+                    <p>Extra chocolate brownie for true chocolate lovers.</p>
+                    <div class="price">$13</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1586985289906-406988974504?w=800" alt="Fudge Brownie">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Fudge Brownie</h3>
+                    <p>Soft, gooey brownie topped with chocolate fudge.</p>
+                    <div class="price">$14</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="dessert-section">
+
+    <h2 class="section-title">Sweet Desserts</h2>
+    <p class="section-text">Delightful Treats Made With Love</p>
+
+    <div class="cards">
+
+        <!-- 1 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=800" alt="Macarons">
+                </div>
+                <div class="flip-card-back">
+                    <h3>French Macarons</h3>
+                    <p>Colorful macarons filled with creamy goodness.</p>
+                    <div class="price">$12</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=800" alt="Cheesecake">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Berry Cheesecake</h3>
+                    <p>Creamy cheesecake topped with fresh berries.</p>
+                    <div class="price">$18</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1519869325930-281384150729?w=800" alt="Fruit Tart">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Fruit Tart</h3>
+                    <p>Fresh seasonal fruits on a sweet tart base.</p>
+                    <div class="price">$15</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=800" alt="Pastry">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Mini Pastry</h3>
+                    <p>Soft and creamy pastry with sweet filling.</p>
+                    <div class="price">$10</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="favorites-section">
+
+    <h2 class="section-title">Customer Favorites</h2>
+    <p class="section-text">The Most Loved Treats Chosen By Our Customers</p>
+
+    <div class="cards">
+
+        <!-- 1 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800" alt="Chocolate Cake">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Chocolate Cake</h3>
+                    <p>Rich chocolate layers with silky cream frosting.</p>
+                    <div class="price">$25</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=800" alt="Strawberry Cupcake">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Strawberry Cupcake</h3>
+                    <p>Soft cupcake topped with creamy strawberry frosting.</p>
+                    <div class="price">$8</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b?w=800" alt="Pink Donut">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Pink Donut</h3>
+                    <p>Freshly baked donut with sweet pink glaze.</p>
+                    <div class="price">$7</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800" alt="Brownie">
+                </div>
+                <div class="flip-card-back">
+                    <h3>Fudge Brownie</h3>
+                    <p>Soft fudgy brownie loaded with rich chocolate.</p>
+                    <div class="price">$12</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CAKE GALLERY ================= -->
+
+<section class="gallery-section" id="gallery">
+
+    <h2 class="section-title">Cake Gallery</h2>
+    <p class="section-text">A Sweet Showcase Of Our Beautiful Creations</p>
+
+    <div class="scene">
+        <div class="a3d" style="--n:12">
+
+            <img class="card" style="--i:0" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ9FzAiUQYuFLKSyhwCDZR3PJGIB9yNJGjT9K0MbRj9_w&s=10" alt="">
+            <img class="card" style="--i:1" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQiR696DqBwopwxmRzg4Ln_g_9fUWNIn-257B_Ljg-MCQ&s=10" alt="">
+            <img class="card" style="--i:2" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQIGg6d9c5cfNsZciy0ou3wY42m6Ql9ZkkFUQlDitkDA&s=10" alt="">
+            <img class="card" style="--i:3" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEwstKMrHDVY3nVDnTNzicsn_RRAAXy4CHdQyQ6g7iHg&s=10" alt="">
+            <img class="card" style="--i:4" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_C8bXWn2lBOiUPZDkx8CPC6Mr5Uu3fNtDI41L62P2Ug&s=10" alt="">
+            <img class="card" style="--i:5" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1lEUUqOEdEJL2bsfnX-Ng3kIA3S8C6GOdnpWqZvhxZg&s=10" alt="">
+            <img class="card" style="--i:6" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRr9-UZvIq18veDInToE37pyunkdxFbGuafHFZpU4AtWA&s=10" alt="">
+            <img class="card" style="--i:7" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgY-5u41YTlCQA5E0C_6frwgwqytIyXLcGMpxYQadXrQ&s=10" alt="">
+            <img class="card" style="--i:8" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4QfieyjkraKJHf5epohFTr07fHjsbCSn37O_sWSi8iw&s=10" alt="">
+            <img class="card" style="--i:9" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRHt_TjM-yDafcF8g3V8ZOoyWndJKS7DuEcgpD5P80UkA&s=10" alt="">
+            <img class="card" style="--i:10" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQGIf_pXEUHVEVaYabZMFS2AZp2HpueIBxDvb71jwhmCw&s=10" alt="">
+            <img class="card" style="--i:11" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBMHRzuUIO5Vs7qJD0kl_oXF1MhG11Wn8ybgffnHDOng&s=10" alt="">
+
+        </div>
+    </div>
+
+</section>
+
+
+
+
+
+
+<!-- ================= WHY US ================= -->
+
+<section class="why-us" id="about">
+
+<div class="section-heading">
+
+<h2>
+Why Choose Us
+</h2>
+
+</div>
+
+<div class="why-grid">
+
+<div class="why-card">
+Fresh Ingredients
+</div>
+
+<div class="why-card">
+Custom Designs
+</div>
+
+<div class="why-card">
+Fast Delivery
+</div>
+
+<div class="why-card">
+Premium Quality
+</div>
+
+</div>
+
+</section>
+
+
+
+<section class="bakers-section">
+
+    <h2 class="section-title">Meet Our Bakers</h2>
+    <p class="section-text">The Creative Hands Behind Every Sweet Delight</p>
+
+    <div class="cards">
+
+        <!-- 1 -->
+        <div class="flip-card">
+
+            <div class="flip-card-inner">
+
+                <div class="flip-card-front">
+                    <img src="https://plus.unsplash.com/premium_photo-1661778091956-15dbe6e47442?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y2hlZnxlbnwwfHwwfHx8MA%3D%3D" alt="Baker">
+                </div>
+
+                <div class="flip-card-back">
+                    <h3>Hiba Amir</h3>
+                    <p>Head Baker specializing in custom cakes and dessert creations.</p>
+                    <div class="price">Head Baker</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 2 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1636115130040-adf36e3ed32b?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTIzfHxjaGVmfGVufDB8fDB8fHww" alt="Baker">
+                </div>
+
+                <div class="flip-card-back">
+                    <h3>Abdullah Baig</h3>
+                    <p>Expert in cupcakes, pastries, and creative bakery designs.</p>
+                    <div class="price">Pastry Chef</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1731576089270-9e806089a40f?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mjh8fGNoZWZ8ZW58MHx8MHx8fDA%3D" alt="Baker">
+                </div>
+
+                <div class="flip-card-back">
+                    <h3>Maham Rafeeq</h3>
+                    <p>Known for elegant cake decorations and sweet artistry.</p>
+                    <div class="price">Cake Designer</div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="flip-card">
+            <div class="flip-card-inner">
+
+                <div class="flip-card-front">
+                    <img src="https://images.unsplash.com/photo-1694821144277-7d9d5e0b0522?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OTF8fGNoZWZ8ZW58MHx8MHx8fDA%3D" alt="Baker">
+                </div>
+
+                <div class="flip-card-back">
+                    <h3>M.Mustafa</h3>
+                    <p>Creates signature desserts loved by our customers.</p>
+                    <div class="price">Dessert Expert</div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<section class="testimonials-section"  id="reviews">
+
+    <h2 class="section-title">Happy Customers</h2>
+    <p class="section-text">What Our Customers Say About Us</p>
+
+    <div class="testimonial-slider">
+
+        <div class="testimonial-card active">
+            <p>"The cakes were absolutely delicious and beautifully decorated. Highly recommended!"</p>
+            <h4>Fabiha</h4>
+            <span>★★★★★</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>"Fresh cupcakes, amazing taste and excellent service every time."</p>
+            <h4>Hammad</h4>
+            <span>★★★★★</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>"Their donuts and brownies are my favorite. Everything tastes incredible."</p>
+            <h4>Sara</h4>
+            <span>★★★★★</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>"Beautiful presentation, fresh ingredients and outstanding quality."</p>
+            <h4>Hamza</h4>
+            <span>★★★★★</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>"The best bakery in town. Every order is fresh and full of flavor."</p>
+            <h4>Fatima</h4>
+            <span>★★★★★</span>
+        </div>
+
+        <div class="testimonial-card">
+            <p>"Fast delivery, friendly staff and amazing desserts. Will order again."</p>
+            <h4>Ilyas</h4>
+            <span>★★★★★</span>
+        </div>
+
+        <div class="testimonial-buttons">
+            <button id="prevTestimonial">Prev</button>
+            <button id="nextTestimonial">Next</button>
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+const testimonialCards =
+document.querySelectorAll(".testimonial-card");
+
+const nextTestimonial =
+document.getElementById("nextTestimonial");
+
+const prevTestimonial =
+document.getElementById("prevTestimonial");
+
+let currentTestimonial = 0;
+
+function showTestimonial(index){
+
+    testimonialCards.forEach(card=>{
+        card.classList.remove("active");
+    });
+
+    testimonialCards[index].classList.add("active");
+
+}
+
+nextTestimonial.addEventListener("click",()=>{
+
+    currentTestimonial++;
+
+    if(currentTestimonial >= testimonialCards.length){
+        currentTestimonial = 0;
+    }
+
+    showTestimonial(currentTestimonial);
+
+});
+
+prevTestimonial.addEventListener("click",()=>{
+
+    currentTestimonial--;
+
+    if(currentTestimonial < 0){
+        currentTestimonial =
+        testimonialCards.length - 1;
+    }
+
+    showTestimonial(currentTestimonial);
+
+});
+
+setInterval(()=>{
+
+    currentTestimonial++;
+
+    if(currentTestimonial >= testimonialCards.length){
+        currentTestimonial = 0;
+    }
+
+    showTestimonial(currentTestimonial);
+
+},4000);
+
+showTestimonial(0);
+
+</script>
+
+
+
+
+<section class="faq" id="faq">
+  <div class="section-heading">
+    <h2>Frequently Asked Questions</h2>
+  </div>
+
+  <div class="faq-container">
+    <div class="faq-item">
+      <h3>Do you deliver cakes?</h3>
+      <p>Yes, we deliver fresh cakes to your doorstep.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Can I customize cake?</h3>
+      <p>Yes, custom designs are available.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>How early should I order?</h3>
+      <p>At least 24 hours before delivery.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="section-heading">
+    <h2>Contact Us</h2>
+  </div>
+
+  <form>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Email Address">
+    <input type="tel" placeholder="Phone Number">
+    <textarea placeholder="Message"></textarea>
+    <button type="submit">Send Message</button>
+  </form>
+</section>
+
+<!-- ================= FOOTER =================
+<footer class="footer">
+  <div class="footer-logo">🎂 Bloom & Bake</div>
+  <p>Freshly Baked Happiness Every Day</p>
+
+  <div class="socials">
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">Pinterest</a>
+  </div>
+</footer> -->
+ <!-- ================= FOOTER ================= -->
+
+<footer class="footer">
+
+<div class="footer-logo">
+
+🎂 Bloom & Bake
+
+</div>
+
+<p>
+Freshly Baked Happiness Every Day
+</p>
+
+<div class="socials">
+
+<a href="#">Facebook</a>
+<a href="#">Instagram</a>
+<a href="#">Pinterest</a>
+
+</div>
+
+</footer>
+<script>
+    // ================= MOBILE MENU =================
+const menuBtn = document.querySelector(".menu-btn");
+const navLinks = document.querySelector(".nav-links");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  menuBtn.classList.toggle("open");
+});
+
+// close menu on link click
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.classList.remove("open");
+  });
+});
+
+// ================= COUNTER =================
+const counters = document.querySelectorAll(".counter");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target;
+      const target = +el.dataset.target;
+
+      let count = 0;
+      const speed = target / 100;
+
+      const update = () => {
+        if (count < target) {
+          count += speed;
+          el.innerText = Math.ceil(count);
+          requestAnimationFrame(update);
+        } else {
+          el.innerText = target + "+";
+        }
+      };
+
+      update();
+      observer.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+
+counters.forEach(c => observer.observe(c));
+
+// ================= FAQ =================
+document.querySelectorAll(".faq-item").forEach(item => {
+  item.addEventListener("click", () => {
+    item.classList.toggle("active");
+  });
+});
+
+
+
+/* ====================================
+NAVBAR SCROLL EFFECT
+==================================== */
+
+const header = document.querySelector(".header");
+
+window.addEventListener("scroll", () => {
+
+  if(window.scrollY > 50){
+
+    header.style.boxShadow = `
+      0 0 15px rgb(248,72,131),
+      0 0 30px rgb(248,72,131)
+    `;
+
+  }else{
+
+    header.style.boxShadow = "none";
+
+  }
+
+});
+
+
+/* ====================================
+FLOATING HERO IMAGES
+==================================== */
+
+const heroImages = document.querySelectorAll(".hero-image img");
+
+heroImages.forEach((img,index)=>{
+
+setInterval(()=>{
+
+img.style.transform = `translateY(${
+Math.sin(Date.now()/700 + index)*10
+}px)`;
+
+},20);
+
+});
+
+/* ====================================
+BUTTON GLOW EFFECT
+==================================== */
+
+const glowButtons = document.querySelectorAll(
+".btn,.order-btn,.contact button"
+);
+
+glowButtons.forEach(btn=>{
+
+btn.addEventListener("mouseenter",()=>{
+
+btn.style.boxShadow = `
+0 0 15px rgb(248,72,131),
+0 0 35px rgb(248,72,131),
+0 0 60px rgb(248,72,131)
+`;
+
+});
+
+btn.addEventListener("mouseleave",()=>{
+
+btn.style.boxShadow = "none";
+
+});
+
+});
+
+
+const cards = document.querySelectorAll('.flip-card');
+
+cards.forEach(card => {
+    card.addEventListener('click', () => {
+        card.classList.toggle('clicked');
+    });
+});
+
+</script>
+
+</body>
+</html>
